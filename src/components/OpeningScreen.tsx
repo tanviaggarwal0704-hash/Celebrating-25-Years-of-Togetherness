@@ -7,7 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { audioSynth } from '../utils/audioSynth';
 import { youtubeAudio } from '../utils/youtubeAudio';
-import { Sparkles, Shield, Award, Heart } from 'lucide-react';
+import { Award, Heart } from 'lucide-react';
 
 interface OpeningScreenProps {
   onOpen: () => void;
@@ -38,8 +38,8 @@ export default function OpeningScreen({ onOpen }: OpeningScreenProps) {
     // Initialize the background audio sequencer
     audioSynth.init();
     
-    // Play & Unmute the high-fidelity background YouTube romantic song
-    youtubeAudio.setMute(false);
+    // Unmute YouTube in the same tap (required for iOS / Android autoplay rules)
+    youtubeAudio.unmuteFromUserGesture();
 
     // Allow 1.6s for visual golden curtain split animation before telling parent to show full content
     setTimeout(() => {

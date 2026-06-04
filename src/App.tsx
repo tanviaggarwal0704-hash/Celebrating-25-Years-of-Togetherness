@@ -17,6 +17,7 @@ import ScratchCard from './components/ScratchCard';
 import Itinerary from './components/Itinerary';
 import VenueShowcase from './components/VenueShowcase';
 import GrandFinale from './components/GrandFinale';
+import GaneshaEmblem from './components/GaneshaEmblem';
 
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,6 +78,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-royal-dark text-ivory antialiased font-sans scroll-smooth">
+      {/* Music player always mounted so playback can start on the opening tap */}
+      <MusicController />
+
       {/* Absolute Opening Gate overlay panel */}
       <AnimatePresence>
         {!isOpen && (
@@ -118,22 +122,19 @@ export default function App() {
             ))}
           </div>
 
-          {/* Persistent Floating Music Player */}
-          <MusicController />
-
           {/* SECTION 2 & 3: GRAND REVEAL LANDING HERO (Opening track) */}
           <div 
             ref={headerRef}
             className="relative h-screen flex flex-col justify-center items-center px-6 text-center select-none"
           >
-            {/* Top gold vector emblem crown */}
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
+            {/* Ganesha emblem — fixed at top, transparent background */}
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.0 }}
-              className="mb-4 text-gold"
+              className="absolute top-6 sm:top-10 left-0 right-0 flex justify-center pointer-events-none overflow-visible"
             >
-              <Heart className="w-8 h-8 text-gold animate-pulse mx-auto fill-gold/10" />
+              <GaneshaEmblem />
             </motion.div>
 
             <motion.span
@@ -209,11 +210,9 @@ export default function App() {
                 </p>
 
                 {/* Card Ending Line */}
-                <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/5">
-                  <span className="text-[10px] sm:text-xs text-gold-gradient font-medium tracking-widest uppercase">
-                    Join us as we celebrate 25 Years of Togetherness
-                  </span>
-                </div>
+                <p className="mt-4 text-[10px] sm:text-xs text-gold-gradient font-medium tracking-widest uppercase">
+                  Join us as we celebrate 25 Years of Togetherness
+                </p>
               </motion.div>
             </div>
           </div>

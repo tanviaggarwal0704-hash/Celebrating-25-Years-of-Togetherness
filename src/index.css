@@ -1,9 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@200;300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Montserrat", sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", serif;
   
   --color-royal-blue: #0b1f3a;
   --color-royal-dark: #050e1b;
@@ -18,6 +19,8 @@
   --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
   --animate-glow: glow 2s ease-in-out infinite alternate;
   --animate-ripple: ripple 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-ken-burns: ken-burns 20s ease-in-out infinite alternate;
+  --animate-film-grain: film-grain 0.35s steps(2) infinite;
 }
 
 @keyframes shimmer {
@@ -44,6 +47,20 @@
 @keyframes ripple {
   0% { transform: scale(0.95); opacity: 0.8; }
   100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate(0%, 0%);
+  }
+  100% {
+    transform: scale(1.03) translate(-0.5%, -0.5%);
+  }
+}
+
+@keyframes film-grain {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-2%, 1%); }
 }
 
 /* Custom Hide Scrollbar classes */
@@ -83,6 +100,112 @@
   scroll-snap-align: start;
   height: 100vh;
   position: relative;
+}
+
+/* Journey card — cinematic photo treatment (full image visible, no crop) */
+.journey-cinematic-frame {
+  background: #050e1b;
+}
+
+.journey-cinematic-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050e1b;
+}
+
+.journey-cinematic-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  animation: var(--animate-ken-burns);
+  filter: contrast(1.14) saturate(1.05) sepia(0.18) brightness(0.9);
+  will-change: transform;
+}
+
+.journey-cinematic-photo--wedding {
+  filter: contrast(1.16) saturate(1.08) sepia(0.22) brightness(0.88);
+}
+
+.journey-cinematic-photo--early-years {
+  filter: contrast(1.13) saturate(1.06) sepia(0.16) brightness(0.91);
+}
+
+.journey-cinematic-photo--family {
+  filter: contrast(1.14) saturate(1.1) sepia(0.14) brightness(0.91);
+}
+
+.journey-cinematic-photo--travels {
+  filter: contrast(1.14) saturate(1.1) sepia(0.12) brightness(0.92);
+}
+
+.journey-cinematic-photo--silver {
+  filter: contrast(1.15) saturate(1.12) sepia(0.15) brightness(0.9);
+}
+
+.journey-cinematic-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: var(--animate-film-grain);
+}
+
+.journey-cinematic-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    transparent 35%,
+    rgba(5, 14, 27, 0.55) 100%
+  );
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.65);
+}
+
+.journey-cinematic-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    125deg,
+    rgba(212, 175, 55, 0.08) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(11, 31, 58, 0.25) 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Ganesha emblem — matches text-gold-gradient, crisp, no halo */
+.ganesha-emblem {
+  filter: contrast(1.2) saturate(1.25) brightness(1.04);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.ganesha-mantra {
+  font-family: var(--font-devanagari);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.65;
+  padding: 0.2em 0.35em 0.1em;
+  overflow: visible;
+}
+
+/* background-clip: text trims Devanagari ascenders without extra padding */
+.ganesha-mantra.text-gold-gradient {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Sparkle element */

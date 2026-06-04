@@ -3,20 +3,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { audioSynth } from '../utils/audioSynth';
 import { youtubeAudio } from '../utils/youtubeAudio';
-import { Volume2, VolumeX, Music } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function MusicController() {
   const [isMuted, setIsMuted] = useState(true);
+  const playerHostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Sync React state with the singleton youtube audio
+    youtubeAudio.attachContainer(playerHostRef.current);
     setIsMuted(youtubeAudio.getIsMuted());
-    
-    // Subscribe to youtube audio changes for real-time reactivity
+
     const unsubscribe = youtubeAudio.subscribe((muted) => {
       setIsMuted(muted);
     });
@@ -27,33 +27,29 @@ export default function MusicController() {
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
     const newMuteState = !isMuted;
-    audioSynth.setMute(newMuteState);
-    youtubeAudio.setMute(newMuteState);
+
+    if (newMuteState) {
+      audioSynth.setMute(true);
+      youtubeAudio.mute();
+    } else {
+      audioSynth.setMute(false);
+      youtubeAudio.unmuteFromUserGesture();
+    }
+
     setIsMuted(newMuteState);
   };
 
-  const iframeSrc = typeof window !== 'undefined' 
-    ? `https://www.youtube.com/embed/sZfnwayum2M?autoplay=1&mute=0&playlist=sZfnwayum2M&loop=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`
-    : 'https://www.youtube.com/embed/sZfnwayum2M?autoplay=1&mute=0&playlist=sZfnwayum2M&loop=1&enablejsapi=1';
-
   return (
-    <div className="fixed top-5 right-5 z-40 select-none">
-      {/* Invisible High-Fidelity Audio Frame mounted immediately on user gesture */}
-      {!isMuted && (
-        <iframe
-          key="youtube-audio-stream-element"
-          width="1"
-          height="1"
-          src={iframeSrc}
-          title="Romantic Vesper Music"
-          allow="autoplay; encrypted-media"
-          className="absolute opacity-0 pointer-events-none"
-          style={{ width: '1px', height: '1px', left: '-50px', top: '-50px' }}
-        />
-      )}
+    <div className="fixed top-5 right-5 z-[60] select-none">
+      {/* Hidden YouTube player — always mounted, starts muted for mobile autoplay policies */}
+      <div
+        ref={playerHostRef}
+        className="absolute opacity-0 pointer-events-none overflow-hidden"
+        style={{ width: 1, height: 1, left: -9999, top: -9999 }}
+        aria-hidden
+      />
 
       <div className="relative flex items-center gap-3">
-        {/* Play State Indicator text bubble for easy customer onboarding */}
         <AnimatePresence>
           {isMuted && (
             <motion.div
@@ -68,7 +64,6 @@ export default function MusicController() {
         </AnimatePresence>
 
         <div className="relative">
-          {/* Pulsing visual halo when music is playing */}
           {!isMuted && (
             <>
               <div className="absolute -inset-1.5 rounded-full bg-gold/20 animate-ping opacity-60" />
@@ -78,20 +73,21 @@ export default function MusicController() {
 
           <motion.button
             id="music_playback_control"
+            type="button"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={toggleMute}
             className={`relative w-12 h-12 rounded-full flex items-center justify-center cursor-pointer transition-all duration-500 border ${
-              isMuted 
-                ? 'bg-royal-dark/80 text-gold/60 border-gold/20 hover:border-gold/50' 
+              isMuted
+                ? 'bg-royal-dark/80 text-gold/60 border-gold/20 hover:border-gold/50'
                 : 'bg-gradient-to-b from-gold-light via-gold to-gold-dark text-royal-dark border-gold-light/40 shadow-[0_4px_12px_rgba(212,175,55,0.4)]'
             }`}
+            aria-label={isMuted ? 'Play music' : 'Mute music'}
           >
             {isMuted ? (
               <VolumeX className="w-5 h-5" />
             ) : (
               <div className="relative flex items-center justify-center p-2">
-                {/* Visual Audio Waveform animating columns */}
                 <div className="flex gap-0.5 items-end h-4 w-5">
                   <motion.div
                     animate={{ height: ['20%', '80%', '20%'] }}

@@ -98,8 +98,8 @@ class CinematicAudioSynth {
       return;
     }
 
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+    if (!mute && this.ctx.state === 'suspended') {
+      void this.ctx.resume();
     }
 
     const currentVol = mute ? 0 : 0.5;

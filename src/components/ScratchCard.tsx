@@ -256,12 +256,12 @@ export default function ScratchCard() {
 
             <div className="flex flex-col gap-3 font-serif mt-2">
               <div className="text-center">
-                <span className="text-[10px] text-gold/40 font-sans tracking-widest uppercase block mb-0.5">Vesper Festivities</span>
+                <span className="text-[10px] sm:text-xs text-gold/40 font-sans tracking-wide block mb-0.5">An Evening of Joy &amp; Togetherness</span>
                 <span className="text-2xl font-semibold text-gold-gradient tracking-widest block">28 JUNE 2026</span>
               </div>
               <div className="h-[1px] w-20 bg-gradient-to-r from-transparent via-gold/50 to-transparent mx-auto" />
               <div className="text-center">
-                <span className="text-[10px] text-gold/40 font-sans tracking-widest uppercase block mb-0.5">Principal Soiree</span>
+                <span className="text-[10px] sm:text-xs text-gold/40 font-sans tracking-wide block mb-0.5">The Anniversary Gala</span>
                 <span className="text-2xl font-semibold text-gold-gradient tracking-widest block">29 JUNE 2026</span>
               </div>
             </div>

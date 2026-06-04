@@ -64,13 +64,15 @@ export default function GrandFinale() {
           </span>
           
           <span className="text-xs uppercase text-ivory/60 tracking-wider font-light mt-0.5">
-            Nanda Hill, India
+            Nanda Hill, Udaipur
           </span>
 
           <div className="flex flex-col gap-0.5 mt-8 items-center text-center">
-            <span className="text-[9px] uppercase text-gold/40 tracking-[0.25em] block mb-0.5">Warmest Regards</span>
+            <span className="text-[9px] uppercase text-gold/40 tracking-[0.25em] block mb-0.5">
+              With Blessings Of
+            </span>
             <span className="font-serif text-lg text-ivory/90 font-medium tracking-wide">
-              Tanvi &amp; Keshav Aggarwal
+              Giniya Devi and Gayatri Devi
             </span>
           </div>
         </motion.div>
