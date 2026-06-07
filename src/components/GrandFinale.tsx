@@ -68,11 +68,11 @@ export default function GrandFinale() {
           </span>
 
           <div className="flex flex-col gap-0.5 mt-8 items-center text-center">
-            <span className="text-[9px] uppercase text-gold/40 tracking-[0.25em] block mb-0.5">
+            <span className="text-[10px] sm:text-xs uppercase text-gold-light/90 tracking-[0.25em] font-medium block mb-1">
               With Blessings Of
             </span>
             <span className="font-serif text-lg text-ivory/90 font-medium tracking-wide">
-              Giniya Devi and Gayatri Devi
+              Shrimati Giniya Devi & Shrimati Gayatri Devi
             </span>
           </div>
         </motion.div>

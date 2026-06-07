@@ -26,31 +26,31 @@ const JOURNEY_CARDS: TimelineCard[] = [
   {
     year: '2001',
     title: 'The Sacred Wedding Day',
-    caption: 'Two souls united under sacred vows. The breathtaking beginning of an enduring royal journey built on eternal love.',
+    caption: 'Sacred vows, eternal love, endless togetherness',
     image: weddingDayImg,
   },
   {
     year: '2006',
     title: 'Our Early Years Together',
-    caption: 'Nurturing trust and painting beautiful dreams. Savoring the quiet warmth of cozy evenings and countless hearty laughs.',
+    caption: 'Building dreams, trust, and a lifetime of laughter.',
     image: earlyYearsImg,
   },
   {
     year: '2012',
     title: 'Blossoming Family Milestones',
-    caption: 'The golden laughter of children filled our hallways. Every step a celebration, every milestone a treasured core memory.',
+    caption: 'Little footsteps, endless joy, treasured memories.',
     image: familyMilestonesImg,
   },
   {
     year: '2019',
     title: 'Cherished Memories & Travels',
-    caption: 'Wandering through peaceful vistas and creating sweet stories in foreign skies. Growing together side-by-side.',
+    caption: 'Discovering the world, hand in hand.',
     image: travels2019Img,
   },
   {
     year: '2026',
     title: '25 Years of Silver Togetherness',
-    caption: 'Holding hands across twenty-five years of shared trust, beautiful laughter, and endless devotion.',
+    caption: 'Twenty-five years of love, trust, and togetherness.',
     image: silverTogethernessImg,
   },
 ];

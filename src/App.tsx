@@ -125,46 +125,49 @@ export default function App() {
           {/* SECTION 2 & 3: GRAND REVEAL LANDING HERO (Opening track) */}
           <div 
             ref={headerRef}
-            className="relative h-screen flex flex-col justify-center items-center px-6 text-center select-none"
+            className="relative h-screen flex flex-col justify-center items-center px-6 py-16 sm:py-20 text-center select-none"
           >
-            {/* Ganesha emblem — fixed at top, transparent background */}
-            <motion.div
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.0 }}
-              className="absolute top-6 sm:top-10 left-0 right-0 flex justify-center pointer-events-none overflow-visible"
-            >
-              <GaneshaEmblem />
-            </motion.div>
+            <div className="flex flex-col items-center gap-4 sm:gap-5 max-w-md w-full">
+              <motion.div
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.0 }}
+                className="flex justify-center pointer-events-none"
+              >
+                <GaneshaEmblem />
+              </motion.div>
 
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.8 }}
-              transition={{ duration: 1.0, delay: 0.3 }}
-              className="text-[11px] uppercase tracking-[0.4em] text-gold-light text-center font-medium block mb-2"
-            >
-              25 Years of Togetherness
-            </motion.span>
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.8 }}
+                transition={{ duration: 1.0, delay: 0.3 }}
+                className="text-[11px] uppercase tracking-[0.4em] text-gold-light font-medium"
+              >
+                25 Years of Togetherness
+              </motion.span>
 
-            <motion.h1
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.2, delay: 0.6 }}
-              className="font-serif text-5xl sm:text-7xl text-gold-gradient tracking-wide leading-tight mb-4"
-            >
-              Ashok &amp; Mamta
-            </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.2, delay: 0.6 }}
+                className="font-serif text-5xl sm:text-7xl text-gold-gradient tracking-wide leading-none flex flex-col items-center gap-1 sm:gap-1.5"
+              >
+                <span>Ashok</span>
+                <span className="font-sans text-xl sm:text-2xl text-gold/90 font-light tracking-widest">&</span>
+                <span>Mamta</span>
+              </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ duration: 1.0, delay: 1.0 }}
-              className="text-xs tracking-[0.2em] uppercase text-ivory/60 max-w-sm leading-normal mt-2"
-            >
-              CELEBRATING A SILVER LIFETIME OF ENDURING LOVE
-            </motion.p>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.6 }}
+                transition={{ duration: 1.0, delay: 1.0 }}
+                className="text-xs tracking-[0.2em] uppercase text-ivory/60 max-w-sm leading-relaxed"
+              >
+                CELEBRATING A SILVER LIFETIME OF ENDURING LOVE
+              </motion.p>
 
-            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent my-6" />
+              <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent" />
+            </div>
 
             {/* Scroll Indicator (Section 3) */}
             <motion.div

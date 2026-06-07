@@ -31,7 +31,7 @@ export default function Itinerary() {
       timeSlot: 'EVENING - 5:00 PM onwards',
       title: 'THE SARTORIAL GALA NIGHT',
       theme: 'Elegant Regal Reception',
-      description: 'Step into an evening of culture, celebration, and elegance featuring captivating folk dance performances, exciting games, heartwarming interactions, and unforgettable memories as we mark this special Silver Jubilee milestone.',
+      description: 'An evening of folk traditions, joyful celebrations, and timeless memories',
       dressCode: {
         men: 'Traditional Kurta Pajama',
         women: 'Graceful Indian Suit',
@@ -45,7 +45,7 @@ export default function Itinerary() {
       timeSlot: 'MORNING - 10:00 AM onwards',
       title: 'THE RIPPLES & RESORT POOL PARTY',
       theme: 'Sun-drenched Oasis Vibe',
-      description: 'Soak up the sun with delicious mocktails, breezy beats, pool plunge, and light resort luxury games.',
+      description: 'Sip, Splash & Celebrate',
       dressCode: {
         men: 'Light Linen Shirts, Resort Shorts or Swimming Trunks',
         women: 'Breezy Resort Sun Dresses, Kaftans or Swimming Costumes',
@@ -59,7 +59,7 @@ export default function Itinerary() {
       timeSlot: 'EVENING - 6:00 PM onwards',
       title: 'THE GRAND SANGEET FEAST',
       theme: 'Starlit Melodies & Dancing',
-      description: 'An evening filled with music, dance, laughter, heavy celebration dhol, and unforgettable family dance-offs.',
+      description: 'Where Music, Laughter & Memories Meet',
       specialVisual: 'lights',
     },
   ];

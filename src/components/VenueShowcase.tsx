@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { MapPin, Navigation, Compass, Sparkles } from 'lucide-react';
+import { MapPin, Compass, Sparkles } from 'lucide-react';
 import nandaHillImg from '../assets/images/nanda_hill_resort.png';
 
 export default function VenueShowcase() {
@@ -77,9 +77,7 @@ export default function VenueShowcase() {
 
             <div className="h-[1px] w-40 bg-gradient-to-r from-transparent via-gold/30 to-transparent mb-8" />
 
-            {/* Direct Redirect Navigation Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-              {/* Button: View Venue on Google Maps */}
+            <div className="w-full max-w-sm mx-auto">
               <a
                 id="maps_view_venue"
                 href={mapUrl}
@@ -89,18 +87,6 @@ export default function VenueShowcase() {
               >
                 <MapPin className="w-4 h-4" />
                 <span>View Venue on Map</span>
-              </a>
-
-              {/* Button: Get Directions */}
-              <a
-                id="maps_get_directions"
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-b from-gold-light via-gold to-gold-dark text-royal-dark border border-gold-light/40 hover:brightness-105 transition-all duration-300 font-sans text-xs tracking-widest uppercase font-bold hover:scale-103 cursor-pointer shadow-[0_4px_18px_rgba(212,175,55,0.3)]"
-              >
-                <Navigation className="w-4 h-4 fill-royal-dark" />
-                <span>Get Directions</span>
               </a>
             </div>
           </div>
